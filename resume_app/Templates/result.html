@@ -1,0 +1,195 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h2 class="fw-bold mb-4">
+        AI Resume Analysis Dashboard
+    </h2>
+
+    <!-- Top Cards -->
+
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-4">
+
+            <div class="small-card text-center">
+
+                <h6 class="text-muted">
+                    ATS SCORE
+                </h6>
+
+                <h1 class="display-3 fw-bold text-primary">
+                    {{ ats_score }}%
+                </h1>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="small-card text-center">
+
+                <h6 class="text-muted">
+                    MATCHED SKILLS
+                </h6>
+
+                <h1 class="display-5 text-success">
+                    {{ matched_skills|length }}
+                </h1>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="small-card text-center">
+
+                <h6 class="text-muted">
+                    MISSING SKILLS
+                </h6>
+
+                <h1 class="display-5 text-danger">
+                    {{ missing_skills|length }}
+                </h1>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Skills -->
+
+    <div class="row g-4">
+
+        <div class="col-lg-6">
+
+            <div class="glass-card">
+
+                <h4 class="mb-4">
+                    ✅ Matched Skills
+                </h4>
+
+                {% if matched_skills %}
+
+                    {% for skill in matched_skills %}
+
+                        <span class="badge bg-success p-3 m-1">
+
+                            {{ skill }}
+
+                        </span>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p>No skills matched.</p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+        <div class="col-lg-6">
+
+            <div class="glass-card">
+
+                <h4 class="mb-4">
+                    ❌ Missing Skills
+                </h4>
+
+                {% if missing_skills %}
+
+                    {% for skill in missing_skills %}
+
+                        <span class="badge bg-danger p-3 m-1">
+
+                            {{ skill }}
+
+                        </span>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <p>No missing skills.</p>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- AI Recommendation -->
+
+    <div class="glass-card mt-4">
+
+        <h4 class="mb-3">
+
+            💡 AI Recommendations
+
+        </h4>
+
+        <ul>
+
+            {% for item in recommendations %}
+
+                <li>{{ item }}</li>
+
+            {% empty %}
+
+                <li>Your resume matches the job description well.</li>
+
+            {% endfor %}
+
+        </ul>
+
+    </div>
+
+    <!-- Resume Skills -->
+
+    <div class="glass-card mt-4">
+
+        <h4 class="mb-3">
+
+            🧠 Skills Found in Resume
+
+        </h4>
+
+        {% for skill in resume_skills %}
+
+            <span class="badge bg-primary p-3 m-1">
+
+                {{ skill }}
+
+            </span>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- Resume Preview -->
+
+    <div class="glass-card mt-4">
+
+        <h4 class="mb-3">
+
+            📄 Resume Preview
+
+        </h4>
+
+        <pre style="white-space: pre-wrap;">{{ resume_text }}</pre>
+
+    </div>
+
+</div>
+
+{% endblock %}
